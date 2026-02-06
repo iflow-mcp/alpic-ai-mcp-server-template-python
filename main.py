@@ -7,7 +7,7 @@ from pydantic import Field
 
 import mcp.types as types
 
-mcp = FastMCP("Echo Server", stateless_http=True)
+mcp = FastMCP("Echo Server")
 
 
 @mcp.tool(
@@ -44,5 +44,10 @@ def greet_user(
     return f"{styles.get(style, styles['friendly'])} for someone named {name}."
 
 
+def main():
+    """Main entry point for the MCP server"""
+    mcp.run()
+
+
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http")
+    main()
